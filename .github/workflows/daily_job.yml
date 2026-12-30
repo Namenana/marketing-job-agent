@@ -1,0 +1,44 @@
+name: Daily Marketing Job Agent
+
+on:
+  schedule:
+    # รันทุกวันเวลา 01:00 UTC (ตรงกับ 08:00 น. เวลาประเทศไทย)
+    - cron: '0 1 * * *'
+  workflow_dispatch: # มีปุ่มให้กดสั่งรันเองได้ทันทีเพื่อทดสอบ
+
+permissions:
+  contents: write
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ดึงโค้ดจาก Repository
+        uses: actions/checkout@v4
+
+      - name: ติดตั้ง Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: ติดตั้ง Libraries
+        run: pip install -r requirements.txt
+
+      - name: รันสคริปต์ค้นหางานและร่างอีเมล
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SEARCH_QUERY: "Digital Marketing"
+          SEARCH_LOCATION: "Bangkok, Thailand"
+          MAX_JOBS_PER_DAY: "5"
+        run: python marketing_job_agent.py
+
+      - name: บันทึกประวัติงานที่ดึงแล้วลงไฟล์ seen_jobs.json
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Action"
+          git add seen_jobs.json
+          git diff --staged --quiet || git commit -m "Update seen jobs history"
+          git push
