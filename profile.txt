@@ -1,0 +1,8 @@
+- ชื่อ: [ใส่ชื่อ-นามสกุลของคุณ]
+- ตำแหน่งที่สนใจ: Digital Marketing, Marketing Executive, Content Marketing, Performance Marketing
+- ประสบการณ์ทำงาน:
+  1. บริหารแคมเปญโฆษณา Facebook Ads และ Google Ads งบประมาณ [X] บาท/เดือน เพิ่ม ROAS ได้ [X] เท่า
+  2. วางกลยุทธ์ Content Marketing และ SEO ทำให้ยอด Organic Traffic เติบโตขึ้น [X]%
+  3. วิเคราะห์ข้อมูลลูกค้าด้วย Google Analytics 4 (GA4) และทำสรุปรายงานผ่าน Looker Studio
+- ทักษะเครื่องมือ: Meta Business Suite, Google Ads, TikTok Ads, GA4, Canva, बेसिक HTML/WordPress
+- ข้อมูลติดต่อ: โทร 08X-XXX-XXXX | อีเมล: your_email@gmail.com | Portfolio: [ใส่ลิงก์พอร์ตโฟลิโอ]
